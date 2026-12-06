@@ -1,0 +1,16 @@
+{
+  "name": "esmaeil1377.github.io",
+  "private": true,
+  "type": "module",
+  "description": "Esmaeil Pahang's portfolio, built with React and Glisse (Liquid Glass) and pre-rendered to static HTML for GitHub Pages.",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --watch"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "glisse": "^1.0.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
