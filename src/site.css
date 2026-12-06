@@ -1099,12 +1099,6 @@ a.contact-value:hover {
   opacity: 0.8;
 }
 
-.footer-meta a {
-  color: var(--accent);
-  font-weight: 600;
-  text-decoration: none;
-}
-
 /* Toast */
 
 .toast {
