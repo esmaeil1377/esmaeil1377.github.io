@@ -156,13 +156,15 @@ function useReveal() {
 /* Chrome: backdrop, bars, toast                                       */
 /* ------------------------------------------------------------------ */
 
+// The wallpaper is a CSS background, so only the current theme's image is downloaded.
 function Wallpaper() {
-  return (
-    <div className="wallpaper" aria-hidden="true">
-      <img data-glisse-backdrop="" className="wallpaper-img wallpaper-light" src="assets/wallpaper-light.svg" alt="" decoding="async" />
-      <img data-glisse-backdrop="" className="wallpaper-img wallpaper-dark" src="assets/wallpaper-dark.svg" alt="" decoding="async" />
-    </div>
-  );
+  return <div className="wallpaper" aria-hidden="true" />;
+}
+
+// A large content card. Plain CSS glass (blur, tint, lit rim): Glisse surfaces cost
+// JavaScript for each one, which the big static cards don't need.
+function Pane({ className = "", ...props }) {
+  return <div className={`pane ${className}`} {...props} />;
 }
 
 const socialItems = [
@@ -286,7 +288,6 @@ function Hero({ onNavigate }) {
         <div className="portrait">
           <div className="portrait-glow" aria-hidden="true" />
           <img
-            data-glisse-backdrop=""
             className="portrait-img"
             src={PROFILE.photo.src}
             width={PROFILE.photo.width}
@@ -312,10 +313,10 @@ function Stats() {
   return (
     <section className="stats" aria-label="Highlights">
       {STATS.map((stat, index) => (
-        <Glass key={stat.label} className="stat" variant="regular" data-reveal="" style={{ "--delay": `${index * 70}ms` }}>
+        <Pane key={stat.label} className="stat" data-reveal="" style={{ "--delay": `${index * 70}ms` }}>
           <span className="stat-value">{stat.value}</span>
           <span className="stat-label">{stat.label}</span>
-        </Glass>
+        </Pane>
       ))}
     </section>
   );
@@ -341,7 +342,7 @@ function About() {
   return (
     <section className="section" id="about">
       <SectionHeader eyebrow="About me" title="Interfaces that feel effortless." />
-      <Glass className="card about-card" variant="regular" data-reveal="">
+      <Pane className="card about-card" data-reveal="">
         <div className="about-text">
           <p>
             I'm a <strong>Senior Frontend Engineer</strong> with <strong>{PROFILE.years} years of experience</strong> in
@@ -377,7 +378,7 @@ function About() {
             <dd>Available for work</dd>
           </div>
         </dl>
-      </Glass>
+      </Pane>
     </section>
   );
 }
@@ -403,7 +404,7 @@ function Experience() {
         {EXPERIENCE.map((job) => (
           <li key={job.company} className={`timeline-item${job.current ? " is-current" : ""}`}>
             <span className="timeline-dot" aria-hidden="true" />
-            <Glass className="card job" variant="regular" data-reveal="">
+            <Pane className="card job" data-reveal="">
               <div className="job-head">
                 <div>
                   <h3 className="job-company">
@@ -442,7 +443,7 @@ function Experience() {
                   </li>
                 ))}
               </ul>
-            </Glass>
+            </Pane>
           </li>
         ))}
       </ol>
@@ -454,7 +455,7 @@ function Education() {
   return (
     <section className="section section-tight" id="education">
       <SectionHeader eyebrow="Education" title="Where it started." />
-      <Glass className="card edu" variant="regular" data-reveal="">
+      <Pane className="card edu" data-reveal="">
         <span className="edu-icon" aria-hidden="true">
           <CapIcon />
         </span>
@@ -463,7 +464,7 @@ function Education() {
           <p className="edu-degree">{EDUCATION.degree}</p>
         </div>
         <span className="job-period edu-period">{EDUCATION.period}</span>
-      </Glass>
+      </Pane>
     </section>
   );
 }
@@ -476,10 +477,9 @@ function Skills() {
         {SKILLS.map((group, index) => {
           const IconFor = SKILL_ICONS[group.icon];
           return (
-            <Glass
+            <Pane
               key={group.key}
               className={`card skill skill-${group.key}`}
-              variant="regular"
               data-reveal=""
               style={{ "--delay": `${index * 60}ms` }}
             >
@@ -496,7 +496,7 @@ function Skills() {
                   </li>
                 ))}
               </ul>
-            </Glass>
+            </Pane>
           );
         })}
       </div>
@@ -554,7 +554,7 @@ function Contact({ onToast }) {
     <section className="section" id="contact">
       <SectionHeader eyebrow="Contact" title="Let's work together." lead="Have a project in mind? I'd love to hear about it." />
       <div className="contact-grid">
-        <Glass className="card contact-info" variant="regular" data-reveal="">
+        <Pane className="card contact-info" data-reveal="">
           <h3 className="contact-title">Say hello 👋</h3>
           <p className="contact-text">
             Whether you'd like to work together or just want to say hi, reach out through the form or any of the channels below.
@@ -582,9 +582,9 @@ function Contact({ onToast }) {
             </li>
           </ul>
           <Toolbar aria-label="Social profiles" className="contact-social" items={[socialItems]} />
-        </Glass>
+        </Pane>
 
-        <Glass className="card contact-form-card" variant="regular" data-reveal="" style={{ "--delay": "80ms" }}>
+        <Pane className="card contact-form-card" data-reveal="" style={{ "--delay": "80ms" }}>
           <form className="contact-form" action={PROFILE.formAction} method="POST" noValidate onSubmit={submit}>
             <div className="field">
               <label htmlFor="contact-name">Name</label>
@@ -648,7 +648,7 @@ function Contact({ onToast }) {
               {sending ? "Sending…" : "Send message"}
             </Button>
           </form>
-        </Glass>
+        </Pane>
       </div>
     </section>
   );

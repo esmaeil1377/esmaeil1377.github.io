@@ -3,14 +3,28 @@
  * (assets/glisse.css); here we only place it and theme it with --lg-* tokens.
  */
 
+/*
+ * Inter, served from this site (no third-party request). Apple devices use
+ * their system font, which comes first in the stack, so they never download it.
+ * Latin subset from @fontsource-variable/inter, copied by the build. OFL-1.1.
+ */
+@font-face {
+  font-family: InterVariable;
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("assets/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 /* ------------------------------------------------------------------ */
 /* Tokens                                                              */
 /* ------------------------------------------------------------------ */
 
 :root,
 [data-theme="light"] {
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", system-ui, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, "Segoe UI", system-ui, sans-serif;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", InterVariable, Inter, "Segoe UI", system-ui, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", InterVariable, Inter, "Segoe UI", system-ui, sans-serif;
 
   --bg: #efe9ff;
   --text: #0e0d1d;
@@ -26,6 +40,11 @@
   --tile-bg: rgb(91 76 240 / 0.12);
   --grad: linear-gradient(100deg, #5b4cf0 0%, #c33f9e 52%, #f2662f 100%);
   --portrait-shadow: 0 40px 90px -30px rgb(84 46 160 / 0.55);
+  --pane-bg: rgb(255 255 255 / 0.5);
+  --pane-shine: rgb(255 255 255 / 0.35);
+  --pane-rim: rgb(255 255 255 / 0.8);
+  --pane-edge: rgb(255 255 255 / 0.5);
+  --pane-shadow: rgb(60 30 120 / 0.35);
 
   /* Glisse */
   --lg-fill: var(--accent);
@@ -46,6 +65,11 @@
   --tile-bg: rgb(143 130 255 / 0.18);
   --grad: linear-gradient(100deg, #a497ff 0%, #ff78c4 50%, #ffa35c 100%);
   --portrait-shadow: 0 40px 100px -30px rgb(0 0 0 / 0.8);
+  --pane-bg: rgb(34 32 46 / 0.55);
+  --pane-shine: rgb(255 255 255 / 0.07);
+  --pane-rim: rgb(255 255 255 / 0.16);
+  --pane-edge: rgb(255 255 255 / 0.08);
+  --pane-shadow: rgb(0 0 0 / 0.6);
 
   --lg-fill: #6f5eff;
 }
@@ -117,7 +141,9 @@ svg {
   translate: none;
 }
 
-/* What the glass bends: a wallpaper fixed behind the page. */
+/* What the glass frosts: a wallpaper fixed behind the page. As a background,
+   only the current theme's image is downloaded. Images are rendered from
+   src/wallpaper-*.svg by the build. */
 .wallpaper {
   position: fixed;
   inset: 0 0 auto;
@@ -125,20 +151,11 @@ svg {
   height: 100lvh;
   z-index: -1;
   pointer-events: none;
+  background: var(--bg) url("assets/wallpaper-light.webp") center / cover no-repeat;
 }
 
-.wallpaper-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  user-select: none;
-}
-
-[data-theme="dark"] .wallpaper-light,
-[data-theme="light"] .wallpaper-dark {
-  display: none;
+[data-theme="dark"] .wallpaper {
+  background-image: url("assets/wallpaper-dark.webp");
 }
 
 /* Softens what scrolls under the top bar, as iOS does at a scroll edge. */
@@ -391,7 +408,6 @@ body::before {
   justify-content: center;
   color: #15132b;
   text-shadow: 0 1px 10px rgb(255 255 255 / 0.7);
-  --lg-glass-zoom: 1.12;
 }
 
 .portrait-lens strong {
@@ -487,6 +503,19 @@ body::before {
   margin: 14px auto 0;
   font-size: clamp(16px, 1.6vw, 19px);
   color: var(--text-2);
+}
+
+/* Big content cards: CSS glass, so they cost no JavaScript. */
+.pane {
+  background:
+    linear-gradient(135deg, var(--pane-shine), transparent 45%),
+    var(--pane-bg);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  backdrop-filter: blur(24px) saturate(1.8);
+  box-shadow:
+    inset 0 1px 0 var(--pane-rim),
+    inset 0 0 0 1px var(--pane-edge),
+    0 18px 50px -24px var(--pane-shadow);
 }
 
 .card {
@@ -1147,6 +1176,18 @@ a.contact-value:hover {
 .hero-copy > :nth-child(5) { animation-delay: 220ms; }
 .hero-copy > :nth-child(6) { animation-delay: 280ms; }
 .hero-visual { animation-delay: 140ms; }
+
+/* The name and the photo are what the page is judged by as "loaded" (LCP), and
+   an element that starts invisible counts only once it shows, so these two
+   slide in without fading. */
+.hero-copy > .hero-name,
+.hero-visual {
+  animation-name: slide-in;
+}
+
+@keyframes slide-in {
+  from { translate: 0 28px; }
+}
 
 @keyframes rise {
   from { opacity: 0; translate: 0 28px; }

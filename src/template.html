@@ -1,5 +1,7 @@
 <!DOCTYPE html>
-<html lang="en-US">
+<!-- Glisse's bending (refraction) is most of what glass costs: off for the whole page.
+     The glass keeps its frost, tint and lit rim. -->
+<html lang="en-US" data-glisse-refraction="off">
 
 <head>
   <meta charset="UTF-8">
@@ -68,16 +70,11 @@
 
   <link rel="icon" href="images/esmaeil-icon.png" />
   <link rel="apple-touch-icon" href="images/esmaeil-icon.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin" />
-  <!-- Inter is only the fallback after the system fonts, so it loads without blocking the first paint. -->
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-    media="print" onload="this.media='all'" />
-  <link rel="preload" as="image" href="images/esmaeil.webp" type="image/webp" />
-  <!-- id="glisse-styles" tells Glisse its stylesheet is already on the page. -->
-  <link id="glisse-styles" rel="stylesheet" href="assets/glisse.css?v=%GLISSE_CSS_HASH%">
-  <link rel="stylesheet" href="assets/site.css?v=%SITE_CSS_HASH%">
+  <link rel="preload" as="image" href="images/esmaeil.webp" type="image/webp" fetchpriority="high" />
+  <!-- Styles are inlined so the page paints without waiting for more requests.
+       id="glisse-styles" tells Glisse its stylesheet is already on the page. -->
+  <style id="glisse-styles">%GLISSE_CSS%</style>
+  <style>%SITE_CSS%</style>
   <script type="module" src="assets/app.js?v=%APP_JS_HASH%"></script>
   <noscript>
     <style>[data-reveal] { opacity: 1 !important; translate: none !important; }</style>
