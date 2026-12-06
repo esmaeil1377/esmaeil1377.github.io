@@ -5,7 +5,11 @@
       <stop offset=".55" stop-color="#120a2b"/>
       <stop offset="1" stop-color="#1c0b26"/>
     </linearGradient>
-    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="80"/></filter>
+    <!-- Soft colour blobs as radial gradients: same look as a blur, rendered alike everywhere. -->
+    <radialGradient id="blob0"><stop offset="0" stop-color="#3730a3"/><stop offset=".45" stop-color="#3730a3" stop-opacity=".75"/><stop offset="1" stop-color="#3730a3" stop-opacity="0"/></radialGradient>
+    <radialGradient id="blob1"><stop offset="0" stop-color="#0e7490"/><stop offset=".45" stop-color="#0e7490" stop-opacity=".75"/><stop offset="1" stop-color="#0e7490" stop-opacity="0"/></radialGradient>
+    <radialGradient id="blob2"><stop offset="0" stop-color="#9a3412"/><stop offset=".45" stop-color="#9a3412" stop-opacity=".75"/><stop offset="1" stop-color="#9a3412" stop-opacity="0"/></radialGradient>
+    <radialGradient id="blob3"><stop offset="0" stop-color="#86198f"/><stop offset=".45" stop-color="#86198f" stop-opacity=".75"/><stop offset="1" stop-color="#86198f" stop-opacity="0"/></radialGradient>
     <linearGradient id="band" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#3b2fd9" stop-opacity=".85"/>
       <stop offset=".5" stop-color="#7c3aed" stop-opacity=".7"/>
@@ -27,11 +31,11 @@
     </linearGradient>
   </defs>
   <rect width="1600" height="1000" fill="url(#bg)"/>
-  <g filter="url(#soft)">
-    <circle cx="200" cy="180" r="260" fill="#3730a3"/>
-    <circle cx="1400" cy="180" r="220" fill="#0e7490"/>
-    <circle cx="1220" cy="840" r="300" fill="#9a3412"/>
-    <circle cx="420" cy="880" r="260" fill="#86198f"/>
+  <g>
+    <circle cx="200" cy="180" r="442" fill="url(#blob0)"/>
+    <circle cx="1400" cy="180" r="374" fill="url(#blob1)"/>
+    <circle cx="1220" cy="840" r="510" fill="url(#blob2)"/>
+    <circle cx="420" cy="880" r="442" fill="url(#blob3)"/>
   </g>
   <path d="M-100 300C260 150 640 430 1040 280S1480 120 1700 210V380C1460 300 1240 500 900 450S300 330-100 470Z" fill="url(#band)" fill-opacity=".75"/>
   <path d="M-100 300C260 150 640 430 1040 280S1480 120 1700 210" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>
