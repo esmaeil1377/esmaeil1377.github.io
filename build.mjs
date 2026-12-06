@@ -89,8 +89,10 @@ async function build() {
     ["src/template.html", "assets/app.js", "node_modules/glisse/dist/styles.css"].map((file) => readFile(file, "utf8")),
   );
   const site = siteCss.outputFiles[0].text;
+  // The template's comments are notes for whoever edits it: visitors don't get them.
   // Functions as replacements, so "$" in the CSS is never read as a pattern.
   const html = template
+    .replace(/<!--(?!app-->)[\s\S]*?-->\s*/g, "")
     .replace("<!--app-->", () => render())
     .replace("%APP_JS_HASH%", () => hash(app))
     .replace("%GLISSE_CSS%", () => glisseCss.trim())

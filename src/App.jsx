@@ -660,10 +660,7 @@ function Footer() {
       <Toolbar aria-label="Social profiles" className="footer-social" items={[socialItems]} />
       <p className="footer-name">{PROFILE.name}</p>
       <p className="footer-meta">
-        {PROFILE.role} · Tehran, Iran · Built with{" "}
-        <a href="https://glisse.kelvinzhang.com/" target="_blank" rel="noopener noreferrer">
-          Glisse
-        </a>
+        {PROFILE.role} · {PROFILE.location}
       </p>
     </footer>
   );
