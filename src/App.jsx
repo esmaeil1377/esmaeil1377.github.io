@@ -254,8 +254,18 @@ function Hero({ onNavigate }) {
           {PROFILE.firstName} <span className="hero-name-accent">{PROFILE.lastName}</span>
         </h1>
         <p className="hero-role">
-          <span className="typed">{typed}</span>
-          <span className="caret" aria-hidden="true" />
+          {/* Every phrase sits invisibly in the same spot, so the line is always as tall as the
+              longest one and typing never moves what's above or below it. */}
+          {PHRASES.map((phrase) => (
+            <span key={phrase} className="hero-role-sizer" aria-hidden="true">
+              {phrase}
+              <span className="caret-gap" />
+            </span>
+          ))}
+          <span className="hero-role-text">
+            <span className="typed">{typed}</span>
+            <span className="caret" aria-hidden="true" />
+          </span>
         </p>
         <p className="hero-lead">
           {PROFILE.years} years of frontend engineering. {PROFILE.headline} From a gold trading platform to tools used by
