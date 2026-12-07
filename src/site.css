@@ -123,6 +123,24 @@ svg {
   outline-offset: 3px;
 }
 
+/* Everything you can click shows the hand cursor. Glisse gives its toolbar
+   items (the top bar's name and theme buttons, the GitHub and LinkedIn
+   buttons) the plain arrow, as macOS does; here they are links and buttons. */
+a[href],
+button:not(:disabled),
+[role="button"],
+[role="tab"],
+[role="radio"],
+select,
+summary,
+.lg-toolbar-item {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
 .skip-link {
   position: fixed;
   top: 12px;
