@@ -4,6 +4,7 @@
 //   assets/app.js              React + Glisse, which hydrate the page in the browser
 //   assets/wallpaper-*.webp    the wallpapers, rendered from src/wallpaper-*.svg
 //   assets/fonts/inter-latin.woff2  Inter, so no font comes from a third party
+//   sitemap.xml                for search engines, dated the last day a build changed the page
 import * as esbuild from "esbuild";
 import sharp from "sharp";
 import { createHash } from "node:crypto";
@@ -13,6 +14,26 @@ import { pathToFileURL } from "node:url";
 const watch = process.argv.includes("--watch");
 const production = { "process.env.NODE_ENV": '"production"' };
 const hash = (text) => createHash("sha256").update(text).digest("hex").slice(0, 10);
+const SITE_URL = "https://esmaeil1377.github.io/";
+
+// Search engines read <lastmod> to know when to come back, so it moves only
+// when a build actually changes the page.
+async function writeSitemap(pageChanged) {
+  const today = new Date().toISOString().slice(0, 10);
+  const previous = await readFile("sitemap.xml", "utf8").catch(() => "");
+  const lastmod = pageChanged ? today : (previous.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1] ?? today);
+  await writeFile(
+    "sitemap.xml",
+    `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>${SITE_URL}</loc>
+    <lastmod>${lastmod}</lastmod>
+  </url>
+</urlset>
+`,
+  );
+}
 
 // Glisse puts a copy of its stylesheet in its JavaScript and adds it to the page
 // unless an element with id="glisse-styles" is there. The page inlines that
@@ -97,7 +118,11 @@ async function build() {
     .replace("%APP_JS_HASH%", () => hash(app))
     .replace("%GLISSE_CSS%", () => glisseCss.trim())
     .replace("%SITE_CSS%", () => site.trim());
+  // Git may check files out with CRLF line endings: compare without them.
+  const lf = (text) => text.replace(/\r\n/g, "\n");
+  const previous = await readFile("index.html", "utf8").catch(() => "");
   await writeFile("index.html", html);
+  await writeSitemap(lf(previous) !== lf(html));
   console.log(`built in ${Date.now() - started} ms`);
 }
 

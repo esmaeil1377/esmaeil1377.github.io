@@ -257,10 +257,10 @@ function Hero({ onNavigate }) {
         </h1>
         <p className="hero-role">
           {/* Every phrase sits invisibly in the same spot, so the line is always as tall as the
-              longest one and typing never moves what's above or below it. */}
+              longest one and typing never moves what's above or below it. CSS draws the phrase
+              from data-text, so search engines don't read the copies as page text. */}
           {PHRASES.map((phrase) => (
-            <span key={phrase} className="hero-role-sizer" aria-hidden="true">
-              {phrase}
+            <span key={phrase} className="hero-role-sizer" data-text={phrase} aria-hidden="true">
               <span className="caret-gap" />
             </span>
           ))}

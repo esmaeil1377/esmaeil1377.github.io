@@ -300,6 +300,10 @@ body::before {
   visibility: hidden;
 }
 
+.hero-role-sizer::before {
+  content: attr(data-text);
+}
+
 .caret,
 .caret-gap {
   display: inline-block;
