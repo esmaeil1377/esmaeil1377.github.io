@@ -4,6 +4,11 @@ export const PROFILE = {
   name: "Esmaeil Pahang",
   firstName: "Esmaeil",
   lastName: "Pahang",
+  // Shown in About and listed for search engines: the Persian name, and the
+  // other ways it is written in English.
+  persianName: "اسماعیل پاهنگ",
+  otherSpellings: ["Esmail", "Esmaiel", "Ismail"],
+  handle: "esmaeil1377",
   role: "Senior Frontend Engineer",
   headline: "Building scalable & user-friendly web apps with React.js, Next.js & TypeScript.",
   years: "5+",

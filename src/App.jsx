@@ -358,6 +358,23 @@ function About() {
         <dl className="about-facts">
           <div className="fact">
             <dt>
+              <UserIcon className="fact-icon" /> Also known as
+            </dt>
+            {/* The name as people also write it, so searches with those spellings find this page. */}
+            <dd className="fact-names">
+              <span lang="fa" dir="rtl" className="fact-persian">
+                {PROFILE.persianName}
+              </span>
+              <span className="fact-spellings">
+                {PROFILE.otherSpellings.join(", ")} {PROFILE.lastName} ·{" "}
+                <a href={PROFILE.github} target="_blank" rel="me noopener noreferrer">
+                  @{PROFILE.handle}
+                </a>
+              </span>
+            </dd>
+          </div>
+          <div className="fact">
+            <dt>
               <MailIcon className="fact-icon" /> Email
             </dt>
             <dd>

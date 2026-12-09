@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- The site icon: "EP" on the site's gradient. The letters are shapes, not
+       text, so they look the same on every device. The build renders the PNG
+       and ICO sizes from this file; for the maskable app icon it makes the
+       tile square (iOS and Android round it themselves). -->
+  <defs>
+    <linearGradient id="tile-fill" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5b4cf0"/>
+      <stop offset="0.55" stop-color="#c33f9e"/>
+      <stop offset="1" stop-color="#f2662f"/>
+    </linearGradient>
+    <linearGradient id="tile-shine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.32"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect id="tile" width="64" height="64" rx="14" fill="url(#tile-fill)"/>
+  <rect id="tile-gloss" width="64" height="64" rx="14" fill="url(#tile-shine)"/>
+  <g fill="#fff">
+    <!-- E -->
+    <path d="M12 17h16v6H18v5h9v6h-9v5h10v6H12z"/>
+    <!-- P -->
+    <path fill-rule="evenodd" d="M33 17h9a9.5 9.5 0 0 1 0 19h-3v9h-6zm6 6v7h3a3.5 3.5 0 0 0 0-7z"/>
+  </g>
+</svg>
